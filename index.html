@@ -16,7 +16,6 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
     <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         body {
             font-family: 'Inter', sans-serif;
@@ -48,6 +47,14 @@
             height: 100%;
             transition: width 1s ease-in-out, background-color 0.5s ease-in-out;
             background-image: linear-gradient(to right, var(--tw-gradient-from), var(--tw-gradient-to));
+        }
+        .content-section {
+            background-color: #fff;
+            padding: 2rem;
+            margin-top: 2rem;
+            border-radius: 1.5rem;
+            max-width: 90%;
+            max-width: 800px;
         }
     </style>
     <!-- JSON-LD Structured Data for SEO -->
@@ -136,13 +143,38 @@
             </div>
             <p id="gemini-reading" class="text-sm italic text-gray-500 mt-4"></p>
             
-            
-
             <p class="text-sm text-gray-400 mt-2">
                 This is just for fun!
             </p>
         </div>
         
+    </div>
+
+    <!-- SEO Content Section -->
+    <div class="content-section">
+        <h2 class="text-3xl font-bold text-pink-600 mb-4 text-center">About Our Love Compatibility Calculator</h2>
+        <p class="text-gray-600 mb-4">
+            Welcome to the ultimate Love Compatibility Calculator! Our fun tool helps you discover your potential for a strong, lasting relationship. By analyzing your names and birthdays, we provide a unique compatibility score that combines principles of numerology and zodiac sign matching. Whether you're curious about a new crush or just want to have some fun with your partner, our love calculator is the perfect way to explore your connection.
+        </p>
+        <p class="text-gray-600">
+            The compatibility score is a blend of several factors, including the shared letters in your names, a numerological analysis of your birthdates, and a classic zodiac element comparison. While our results are just for entertainment, many people find that these traditional methods offer fun insights into their relationships. Give it a try and see if you and your partner are a match made in the stars!
+        </p>
+        
+        <h2 class="text-2xl font-bold text-pink-600 mt-8 mb-4 text-center">Frequently Asked Questions</h2>
+        <div class="space-y-4">
+            <div>
+                <h3 class="font-semibold text-gray-800">Q: How accurate is this Love Compatibility Calculator?</h3>
+                <p class="text-gray-600">A: Our love calculator is designed for entertainment and fun! The scores are based on popular theories of numerology and astrology, not scientific fact. It's a great tool for a lighthearted look at your compatibility, but it's not a substitute for real-world communication and connection.</p>
+            </div>
+            <div>
+                <h3 class="font-semibold text-gray-800">Q: What is zodiac compatibility based on?</h3>
+                <p class="text-gray-600">A: Zodiac compatibility in our calculator is based on the four classical elements: Fire (Aries, Leo, Sagittarius), Earth (Taurus, Virgo, Capricorn), Air (Gemini, Libra, Aquarius), and Water (Cancer, Scorpio, Pisces). Signs of the same element or complementary elements (Fire and Air; Earth and Water) tend to have higher compatibility scores.</p>
+            </div>
+            <div>
+                <h3 class="font-semibold text-gray-800">Q: What does a high compatibility score mean?</h3>
+                <p class="text-gray-600">A: A high score suggests a strong and positive connection based on our fun algorithm. It's a sign that you and your partner may share harmonious qualities. A low score doesn't mean your relationship is doomed; it might simply suggest that you are opposites who attract and have opportunities to learn and grow together.</p>
+            </div>
+        </div>
     </div>
 
     <!-- Footer Section -->
@@ -343,43 +375,9 @@
             resultsDiv.classList.add('hidden');
         }
 
-        // Social media share function
-        function shareResults(platform) {
-            const name1 = name1Input.value.trim();
-            const name2 = name2Input.value.trim();
-            const score = scoreValue.textContent;
-            
-            const shareText = `I just found out my love compatibility with ${name2} is ${score}%! See if you're a match made in the stars on this Love Calculator!`;
-            const shareUrl = "https://yourwebsite.com/love-calculator"; // Replace with your actual domain
-
-            let url = '';
-            switch(platform) {
-                case 'facebook':
-                    url = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(shareUrl)}&quote=${encodeURIComponent(shareText)}`;
-                    break;
-                case 'twitter':
-                    url = `https://twitter.com/intent/tweet?text=${encodeURIComponent(shareText)}&url=${encodeURIComponent(shareUrl)}`;
-                    break;
-                case 'whatsapp':
-                    url = `https://api.whatsapp.com/send?text=${encodeURIComponent(shareText + ' ' + shareUrl)}`;
-                    break;
-                case 'instagram':
-                    alert("Instagram does not support direct sharing from a website. You can copy the message and share it manually: " + shareText);
-                    return;
-            }
-
-            if (url) {
-                window.open(url, '_blank');
-            }
-        }
-
         // Event listeners
         calculateBtn.addEventListener('click', calculateLove);
         resetBtn.addEventListener('click', resetForm);
-        shareFacebookBtn.addEventListener('click', () => shareResults('facebook'));
-        shareTwitterBtn.addEventListener('click', () => shareResults('twitter'));
-        shareWhatsappBtn.addEventListener('click', () => shareResults('whatsapp'));
-        shareInstagramBtn.addEventListener('click', () => shareResults('instagram'));
     </script>
 
 </body>
