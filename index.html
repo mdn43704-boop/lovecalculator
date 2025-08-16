@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Love Compatibility Calculator | Find Your Match</title>
+    <meta name="description" content="Use our free Love Compatibility Calculator to find your match! Enter names and birthdays to get your unique compatibility score and a fun, personalized reading.">
+    <meta name="keywords" content="love calculator, love compatibility, compatibility test, zodiac compatibility, name compatibility, birthdate compatibility, love score, relationship calculator">
+    <meta name="author" content="Your Brand Name">
+    <meta property="og:title" content="Love Compatibility Calculator">
+    <meta property="og:description" content="Find out if you and your crush are a match made in the stars! Get a free and fun compatibility reading.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="[Your Website URL]">
+    <meta property="og:image" content="https://placehold.co/1200x630/fce7f3/312e81?text=Love+Calculator">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #fce7f3; /* Light Pink */
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 1rem;
+        }
+        @keyframes pulse-once {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+        .animate-pulse-once {
+            animation: pulse-once 0.5s ease-in-out;
+        }
+        .progress-bar-container {
+            width: 100%;
+            height: 1.5rem;
+            background-color: #e5e7eb;
+            border-radius: 9999px;
+            overflow: hidden;
+            box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        .progress-bar {
+            height: 100%;
+            transition: width 1s ease-in-out, background-color 0.5s ease-in-out;
+            background-image: linear-gradient(to right, var(--tw-gradient-from), var(--tw-gradient-to));
+        }
+    </style>
+    <!-- JSON-LD Structured Data for SEO -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      "name": "Love Compatibility Calculator",
+      "description": "Calculate your love compatibility based on names and birthdays with a fun, personalized reading powered by Gemini.",
+      "keywords": "love calculator, compatibility test, relationship, zodiac, numerology, names, couples"
+    }
+    </script>
+</head>
+<body class="p-4">
+
+    <div class="bg-white p-8 sm:p-12 rounded-3xl shadow-2xl max-w-lg w-full transform transition-transform duration-300 hover:scale-105">
+        
+        <!-- Title and Description -->
+        <div class="text-center mb-8">
+            <h1 class="text-3xl sm:text-4xl font-extrabold text-pink-600 leading-tight mb-2">Love Compatibility</h1>
+            <p class="text-gray-500 text-sm sm:text-base">Find out if you're a match made in the stars!</p>
+        </div>
+
+        <!-- Inputs Container -->
+        <div class="flex flex-col md:flex-row space-y-6 md:space-y-0 md:space-x-6 mb-8">
+            
+            <!-- Person 1 -->
+            <div class="bg-pink-50 p-6 rounded-2xl border border-pink-200 w-full md:w-1/2">
+                <h2 class="text-lg font-bold text-pink-500 mb-4 text-center">Person 1</h2>
+                <div class="mb-4">
+                    <label for="name1" class="block text-sm font-medium text-gray-700 mb-1">Your Name</label>
+                    <input type="text" id="name1" class="w-full px-4 py-2 rounded-xl bg-pink-100 focus:outline-none focus:ring-2 focus:ring-pink-400 transition-colors duration-200" placeholder="Enter your name">
+                </div>
+                <div>
+                    <label for="bday1" class="block text-sm font-medium text-gray-700 mb-1">Your Birthdate</label>
+                    <input type="date" id="bday1" class="w-full px-4 py-2 rounded-xl bg-pink-100 focus:outline-none focus:ring-2 focus:ring-pink-400 transition-colors duration-200">
+                </div>
+            </div>
+
+            <!-- Person 2 -->
+            <div class="bg-purple-50 p-6 rounded-2xl border border-purple-200 w-full md:w-1/2">
+                <h2 class="text-lg font-bold text-purple-500 mb-4 text-center">Person 2</h2>
+                <div class="mb-4">
+                    <label for="name2" class="block text-sm font-medium text-gray-700 mb-1">Partner's Name</label>
+                    <input type="text" id="name2" class="w-full px-4 py-2 rounded-xl bg-purple-100 focus:outline-none focus:ring-2 focus:ring-purple-400 transition-colors duration-200" placeholder="Enter partner's name">
+                </div>
+                <div>
+                    <label for="bday2" class="block text-sm font-medium text-gray-700 mb-1">Partner's Birthdate</label>
+                    <input type="date" id="bday2" class="w-full px-4 py-2 rounded-xl bg-purple-100 focus:outline-none focus:ring-2 focus:ring-purple-400 transition-colors duration-200">
+                </div>
+            </div>
+        </div>
+
+        <!-- Buttons -->
+        <div class="flex space-x-4">
+            <button id="calculate-btn" class="flex-1 py-3 px-6 bg-gradient-to-r from-pink-500 to-purple-500 text-white font-bold rounded-xl shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-300" aria-label="Calculate love compatibility">
+                Calculate
+            </button>
+            <button id="reset-btn" class="flex-1 py-3 px-6 bg-gray-200 text-gray-700 font-bold rounded-xl shadow-md hover:shadow-lg transform hover:scale-105 transition-all duration-300" aria-label="Reset form">
+                Reset
+            </button>
+        </div>
+
+        <!-- Result Section (hidden initially) -->
+        <div id="results" class="hidden text-center mt-8 p-6 bg-gray-50 rounded-2xl border border-gray-200">
+            <h3 id="result-title" class="text-2xl font-bold text-gray-800 mb-2"></h3>
+            <p id="result-message" class="text-lg text-gray-600 mb-4"></p>
+            <div class="flex items-center justify-center space-x-4 mb-4">
+                <div class="flex flex-col items-center">
+                    <span id="zodiac1" class="text-xl font-semibold text-gray-700"></span>
+                </div>
+                
+                <!-- New Progress Bar for Score -->
+                <div class="flex-1 mx-4">
+                    <div class="progress-bar-container">
+                        <div id="progress-bar" class="progress-bar from-pink-500 to-purple-500"></div>
+                    </div>
+                </div>
+
+                <div class="flex flex-col items-center">
+                    <span id="zodiac2" class="text-xl font-semibold text-gray-700"></span>
+                </div>
+            </div>
+            <div class="text-5xl font-black text-pink-600 animate-pulse-once mt-4">
+                <span id="score-value"></span>%
+            </div>
+            <p id="gemini-reading" class="text-sm italic text-gray-500 mt-4"></p>
+            
+            
+
+            <p class="text-sm text-gray-400 mt-2">
+                This is just for fun!
+            </p>
+        </div>
+        
+    </div>
+
+    <!-- Footer Section -->
+    <footer class="mt-8 text-center text-gray-500 text-xs">
+        <p>&copy; 2024 Love Calculator. All rights reserved.</p>
+        <div class="mt-2 space-x-4">
+            <a href="privacy.html" class="hover:underline">Terms and Privacy Policy</a>
+        </div>
+    </footer>
+
+    <script>
+        // Get references to DOM elements
+        const name1Input = document.getElementById('name1');
+        const bday1Input = document.getElementById('bday1');
+        const name2Input = document.getElementById('name2');
+        const bday2Input = document.getElementById('bday2');
+        const calculateBtn = document.getElementById('calculate-btn');
+        const resetBtn = document.getElementById('reset-btn');
+        const resultsDiv = document.getElementById('results');
+        const resultTitle = document.getElementById('result-title');
+        const resultMessage = document.getElementById('result-message');
+        const scoreValue = document.getElementById('score-value');
+        const zodiac1Span = document.getElementById('zodiac1');
+        const zodiac2Span = document.getElementById('zodiac2');
+        const geminiReadingSpan = document.getElementById('gemini-reading');
+        const progressBar = document.getElementById('progress-bar');
+        
+        // Main calculation function
+        async function calculateLove() {
+            // Get values from inputs
+            const name1 = name1Input.value.trim();
+            const bday1 = bday1Input.value;
+            const name2 = name2Input.value.trim();
+            const bday2 = bday2Input.value;
+
+            // Check for empty fields
+            if (!name1 || !bday1 || !name2 || !bday2) {
+                showMessage("Please fill out all the fields to calculate compatibility.", "Oops!", 0, "", "", "");
+                return;
+            }
+            
+            // A fun, non-scientific algorithm for a love score
+            let score = 0;
+
+            // 1. Name factor (based on shared letters and length)
+            const commonLetters = new Set([...name1.toLowerCase()].filter(char => name2.toLowerCase().includes(char)));
+            const nameFactor = (commonLetters.size / Math.min(name1.length, name2.length)) * 30; // Max 30 points
+            score += nameFactor;
+
+            // 2. Birthdate factor (based on day, month, and year numerology)
+            const date1 = new Date(bday1);
+            const date2 = new Date(bday2);
+
+            // Calculate numerology for each date
+            const getNumerology = (date) => {
+                const daySum = String(date.getDate()).split('').reduce((sum, digit) => sum + parseInt(digit), 0);
+                const monthSum = String(date.getMonth() + 1).split('').reduce((sum, digit) => sum + parseInt(digit), 0);
+                const yearSum = String(date.getFullYear()).split('').reduce((sum, digit) => sum + parseInt(digit), 0);
+                return (daySum + monthSum + yearSum) % 9;
+            };
+
+            const num1 = getNumerology(date1);
+            const num2 = getNumerology(date2);
+            
+            // Score based on numerology match
+            const numerologyFactor = (9 - Math.abs(num1 - num2)) / 9 * 30; // Max 30 points
+            score += numerologyFactor;
+
+            // 3. Zodiac sign factor
+            const zodiac1 = getZodiacSign(date1);
+            const zodiac2 = getZodiacSign(date2);
+            const zodiacFactor = getZodiacCompatibilityScore(zodiac1, zodiac2) * 40; // Max 40 points
+            score += zodiacFactor;
+            
+            // Clamp score to a range of 0-100
+            score = Math.min(100, Math.max(0, Math.round(score)));
+            
+            const funFacts = [
+                "Couples who laugh together often have stronger relationships.",
+                "Oxytocin, the 'cuddle hormone,' is released when you're with someone you love.",
+                "It's said that holding hands can reduce stress and anxiety.",
+                "Relationships built on mutual respect and shared values tend to last longer.",
+                "The heart symbol didn't always mean love; it was once used to represent other things, like thought and memory!",
+                "Love is the master key that opens the gates of happiness.",
+                "The best thing to hold onto in life is each other."
+            ];
+            const selectedFact = funFacts[Math.floor(Math.random() * funFacts.length)];
+
+            // Display the results
+            let title, message;
+            if (score >= 85) {
+                title = "A Perfect Match!";
+                message = `Wow! ${name1} and ${name2} are a match made in the stars. Your compatibility score is off the charts!`;
+            } else if (score >= 70) {
+                title = "Strong Connection";
+                message = `There's a strong and promising connection between ${name1} and ${name2}. Keep nurturing it!`;
+            } else if (score >= 50) {
+                title = "Good Compatibility";
+                message = `You have good compatibility, but there's always room to grow. Communication is key!`;
+            } else if (score >= 30) {
+                title = "Maybe a Little Work...";
+                message = `Every relationship takes work. You may have some differences, but you can build a strong bond together.`;
+            } else {
+                title = "Opposites Attract!";
+                message = `Well, they do say opposites attract, and you two prove it! It's a low score, but nothing is impossible.`;
+            }
+
+            showMessage(message, title, score, zodiac1, zodiac2, selectedFact);
+        }
+
+        // Helper function to get Zodiac sign from date
+        function getZodiacSign(date) {
+            const day = date.getDate();
+            const month = date.getMonth() + 1; // getMonth() is 0-indexed
+
+            if ((month == 1 && day >= 20) || (month == 2 && day <= 18)) return "Aquarius ♒";
+            if ((month == 2 && day >= 19) || (month == 3 && day <= 20)) return "Pisces ♓";
+            if ((month == 3 && day >= 21) || (month == 4 && day <= 19)) return "Aries ♈";
+            if ((month == 4 && day >= 20) || (month == 5 && day <= 20)) return "Taurus ♉";
+            if ((month == 5 && day >= 21) || (month == 6 && day <= 20)) return "Gemini ♊";
+            if ((month == 6 && day >= 21) || (month == 7 && day <= 22)) return "Cancer ♋";
+            if ((month == 7 && day >= 23) || (month == 8 && day <= 22)) return "Leo ♌";
+            if ((month == 8 && day >= 23) || (month == 9 && day <= 22)) return "Virgo ♍";
+            if ((month == 9 && day >= 23) || (month == 10 && day <= 22)) return "Libra ♎";
+            if ((month == 10 && day >= 23) || (month == 11 && day <= 21)) return "Scorpio ♏";
+            if ((month == 11 && day >= 22) || (month == 12 && day <= 21)) return "Sagittarius ♐";
+            if ((month == 12 && day >= 22) || (month == 1 && day <= 19)) return "Capricorn ♑";
+            return "";
+        }
+
+        // Helper function for zodiac compatibility score (non-scientific)
+        function getZodiacCompatibilityScore(zodiac1, zodiac2) {
+            const fire = ["Aries ♈", "Leo ♌", "Sagittarius ♐"];
+            const earth = ["Taurus ♉", "Virgo ♍", "Capricorn ♑"];
+            const air = ["Gemini ♊", "Libra ♎", "Aquarius ♒"];
+            const water = ["Cancer ♋", "Scorpio ♏", "Pisces ♓"];
+
+            const getElement = (sign) => {
+                if (fire.includes(sign)) return "fire";
+                if (earth.includes(sign)) return "earth";
+                if (air.includes(sign)) return "air";
+                if (water.includes(sign)) return "water";
+                return "";
+            };
+
+            const elem1 = getElement(zodiac1);
+            const elem2 = getElement(zodiac2);
+
+            // Same element
+            if (elem1 === elem2) {
+                return 1.0; // Perfect match
+            }
+            // Compatible elements (Fire/Air, Earth/Water)
+            if ((elem1 === "fire" && elem2 === "air") || (elem1 === "air" && elem2 === "fire")) {
+                return 0.9;
+            }
+            if ((elem1 === "earth" && elem2 === "water") || (elem1 === "water" && elem2 === "earth")) {
+                return 0.9;
+            }
+            // Neutral elements
+            if ((elem1 === "fire" && elem2 === "earth") || (elem1 === "earth" && elem2 === "fire")) {
+                return 0.5;
+            }
+            if ((elem1 === "air" && elem2 === "water") || (elem1 === "water" && elem2 === "air")) {
+                return 0.5;
+            }
+            // Opposite elements
+            if ((elem1 === "fire" && elem2 === "water") || (elem1 === "water" && elem2 === "fire")) {
+                return 0.3;
+            }
+            if ((elem1 === "earth" && elem2 === "air") || (elem1 === "air" && elem2 === "earth")) {
+                return 0.3;
+            }
+            return 0.1;
+        }
+
+        // Helper function to display results
+        function showMessage(message, title, score, zodiac1, zodiac2, funFact) {
+            resultTitle.textContent = title;
+            resultMessage.textContent = message;
+            scoreValue.textContent = score;
+            zodiac1Span.textContent = zodiac1;
+            zodiac2Span.textContent = zodiac2;
+            geminiReadingSpan.textContent = funFact;
+            
+            // Animate progress bar
+            progressBar.style.width = `${score}%`;
+
+            resultsDiv.classList.remove('hidden');
+        }
+
+        // Reset function
+        function resetForm() {
+            name1Input.value = '';
+            bday1Input.value = '';
+            name2Input.value = '';
+            bday2Input.value = '';
+            resultsDiv.classList.add('hidden');
+        }
+
+        // Social media share function
+        function shareResults(platform) {
+            const name1 = name1Input.value.trim();
+            const name2 = name2Input.value.trim();
+            const score = scoreValue.textContent;
+            
+            const shareText = `I just found out my love compatibility with ${name2} is ${score}%! See if you're a match made in the stars on this Love Calculator!`;
+            const shareUrl = "https://yourwebsite.com/love-calculator"; // Replace with your actual domain
+
+            let url = '';
+            switch(platform) {
+                case 'facebook':
+                    url = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(shareUrl)}&quote=${encodeURIComponent(shareText)}`;
+                    break;
+                case 'twitter':
+                    url = `https://twitter.com/intent/tweet?text=${encodeURIComponent(shareText)}&url=${encodeURIComponent(shareUrl)}`;
+                    break;
+                case 'whatsapp':
+                    url = `https://api.whatsapp.com/send?text=${encodeURIComponent(shareText + ' ' + shareUrl)}`;
+                    break;
+                case 'instagram':
+                    alert("Instagram does not support direct sharing from a website. You can copy the message and share it manually: " + shareText);
+                    return;
+            }
+
+            if (url) {
+                window.open(url, '_blank');
+            }
+        }
+
+        // Event listeners
+        calculateBtn.addEventListener('click', calculateLove);
+        resetBtn.addEventListener('click', resetForm);
+        shareFacebookBtn.addEventListener('click', () => shareResults('facebook'));
+        shareTwitterBtn.addEventListener('click', () => shareResults('twitter'));
+        shareWhatsappBtn.addEventListener('click', () => shareResults('whatsapp'));
+        shareInstagramBtn.addEventListener('click', () => shareResults('instagram'));
+    </script>
+
+</body>
+</html>
